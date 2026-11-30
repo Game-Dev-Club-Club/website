@@ -29,7 +29,7 @@ const MAP_VIEWS = {
 const FADE_MS = 250;
 // how many US pins before just the number
 // IMPORTANT IMPORTANT
-const WORLD_US_PIN_LIMIT = 106;
+const WORLD_US_PIN_LIMIT = 107;
 
 const isUSClub = (club: SchoolMarker) => club.region?.trim() !== "Other";
 
