@@ -25,3 +25,8 @@ export interface ZoomParams {
     k: number;
     viewBox: ViewBoxRect; // the "true" SVG viewBox this transform is animating toward
 }
+
+export interface RevealRule {
+    showAt: number;
+    hideAt: number;
+}

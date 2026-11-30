@@ -22,6 +22,11 @@ type CoordRow = {
 const hardcodedCoords: Record<string, [number, number]> = {
   "university of pennsylvania": [-75.1932, 39.9526],
   "stanford": [-122.1661, 37.4241],
+  // International clubs
+  "srm university ramapuram": [80.1796, 13.0334],
+  "universidade de pernambuco": [-34.8813, -8.0476],
+  "teesside university": [-1.2347, 54.5703],
+  "breda university of applied sciences": [4.7936, 51.5946],
 };
 
 export function useSchools() {
