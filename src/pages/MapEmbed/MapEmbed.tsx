@@ -11,7 +11,6 @@ import { createCountStore } from "../Map/countStore";
 import type { RevealRule, SchoolMarker, TooltipState } from "../Map/types";
 import "../Map/Map.css";
 import { useZoomIntro } from "./useZoomIntro";
-import DiscordButton from "./DiscordButton";
 
 const PROJECTION_CONFIG = {
   scale: 215,
@@ -145,11 +144,9 @@ function MapEmbed() {
         </ComposableMap>
       </div>
 
-      <DiscordButton />
-
       <div
         className={`
-          fixed bottom-24 left-1/2 -translate-x-1/2 z-50
+          fixed bottom-4 left-1/2 -translate-x-1/2 z-50
           bg-[var(--blackberry)] text-white px-4 py-2
           rounded-full shadow-lg pointer-events-none
           transition-all duration-300 font-cascadia
