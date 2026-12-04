@@ -1,11 +1,15 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { Marker } from "react-simple-maps";
 import { getRegionClasses } from "./regionColors";
-import type { SchoolMarker, TooltipState } from "./types";
+import type { RevealRule, SchoolMarker, TooltipState } from "./types";
+import type { CountStore } from "./countStore";
+import Revealed from "./Revealed";
 
 interface Props {
   locations: SchoolMarker[];
-  loaded: boolean;
+  countStore: CountStore;
+  getRevealRule: (index: number) => RevealRule;
+  passiveCount: number; // this many markers from the start ignore the pointer
   zoom: number;
   directoryHovered: SchoolMarker | null;
   setTooltip: React.Dispatch<React.SetStateAction<TooltipState>>;
@@ -14,7 +18,9 @@ interface Props {
 
 function SchoolMarkers({
   locations,
-  loaded,
+  countStore,
+  getRevealRule,
+  passiveCount,
   zoom,
   directoryHovered,
   setTooltip,
@@ -86,10 +92,8 @@ function SchoolMarkers({
     </>
   );
 
-  const elevatedLocation =
-    elevatedId != null
-      ? locations.find((l) => l.id === elevatedId) ?? null
-      : null;
+  const elevatedIndex = locations.findIndex((l) => l.id === elevatedId);
+  const elevatedLocation = elevatedIndex === -1 ? null : locations[elevatedIndex];
 
   const handleEnter = (location: SchoolMarker) => {
     setHoveredId(location.id);
@@ -137,34 +141,40 @@ function SchoolMarkers({
         // can never again steal a neighbor's hover/leave, no matter what
         // order they sit in within the SVG.
         const isOwnedByOverlay = location.id === hoveredId;
+        const rule = getRevealRule(i);
 
         return (
           <Marker
             key={location.id}
             coordinates={location.coordinates}
           >
-            <g
-              className="group cursor-pointer"
-              style={{
-                pointerEvents: isOwnedByOverlay ? "none" : "auto",
-                transform: loaded
-                  ? `translateY(0px) scale(${1 / zoom})`
-                  : `translateY(-20px) scale(0.5)`,
-                opacity: loaded ? 1 : 0,
-                transition:
-                  `transform 800ms cubic-bezier(0.4,0,0.2,1),
-                   opacity 500ms ease-out ${i * 100}ms`,
-                willChange: "transform, opacity",
-              }}
-              onMouseEnter={() => handleEnter(location)}
-              onMouseLeave={() => handleLeave(location.id)}
-              onClick={handleTap(location)}
-            >
-              {/* Hidden once elevated, whether or not it's the one
-                  currently hovered — the overlay renders the pin from
-                  here on. */}
-              {renderPin(location, location.id === elevatedId)}
-            </g>
+            <Revealed store={countStore} rule={rule}>
+              {(visible, animate) => (
+                <g
+                  className="group cursor-pointer"
+                  style={{
+                    pointerEvents:
+                      visible && !isOwnedByOverlay && i >= passiveCount
+                        ? "auto"
+                        : "none",
+                    transform: `scale(${1 / zoom})`,
+                    opacity: visible ? 1 : 0,
+                    // pinEnter handles appearing; opacity only transitions on the way out
+                    transition: visible
+                      ? "transform 800ms cubic-bezier(0.4,0,0.2,1)"
+                      : "transform 800ms cubic-bezier(0.4,0,0.2,1), opacity 500ms ease-out",
+                    willChange: "transform, opacity",
+                  }}
+                  onMouseEnter={() => handleEnter(location)}
+                  onMouseLeave={() => handleLeave(location.id)}
+                  onClick={handleTap(location)}
+                >
+                  <g className={animate ? "pin-enter" : undefined}>
+                    {renderPin(location, location.id === elevatedId)}
+                  </g>
+                </g>
+              )}
+            </Revealed>
           </Marker>
         );
       })}
@@ -172,32 +182,34 @@ function SchoolMarkers({
       {/* Overlay: painted last, so both its visuals AND its hitbox sit
           above every marker, including ones later in the array. */}
       {elevatedLocation && (
-        <Marker coordinates={elevatedLocation.coordinates}>
-          {/* OUTER GROUP: Syncs perfectly with the map's 800ms zoom animations */}
-          <g
-            style={{
-              pointerEvents: hoveredId === elevatedId ? "auto" : "none",
-              transform: `scale(${1 / zoom})`,
-              transition: "transform 800ms cubic-bezier(0.4,0,0.2,1)",
-              willChange: "transform",
-            }}
-          >
-            {/* INNER GROUP: Handles the snappy 200ms hover pop independently */}
-            <g
-              className="cursor-pointer"
-              style={{
-                transform: `scale(${hoveredId === elevatedId && popIn ? 1.25 : 1})`,
-                transition: "transform 200ms cubic-bezier(0.4,0,0.2,1)",
-                willChange: "transform",
-              }}
-              onMouseEnter={() => handleEnter(elevatedLocation)}
-              onMouseLeave={() => handleLeave(elevatedLocation.id)}
-              onClick={handleTap(elevatedLocation)}
-            >
-              {renderPin(elevatedLocation)}
-            </g>
-          </g>
-        </Marker>
+        <Revealed store={countStore} rule={getRevealRule(elevatedIndex)}>
+          {(visible) => visible && (
+            <Marker coordinates={elevatedLocation.coordinates}>
+              <g
+                style={{
+                  pointerEvents: hoveredId === elevatedId ? "auto" : "none",
+                  transform: `scale(${1 / zoom})`,
+                  transition: "transform 800ms cubic-bezier(0.4,0,0.2,1)",
+                  willChange: "transform",
+                }}
+              >
+                <g
+                  className="cursor-pointer"
+                  style={{
+                    transform: `scale(${hoveredId === elevatedId && popIn ? 1.25 : 1})`,
+                    transition: "transform 200ms cubic-bezier(0.4,0,0.2,1)",
+                    willChange: "transform",
+                  }}
+                  onMouseEnter={() => handleEnter(elevatedLocation)}
+                  onMouseLeave={() => handleLeave(elevatedLocation.id)}
+                  onClick={handleTap(elevatedLocation)}
+                >
+                  {renderPin(elevatedLocation)}
+                </g>
+              </g>
+            </Marker>
+          )}
+        </Revealed>
       )}
     </>
   );

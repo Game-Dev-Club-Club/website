@@ -1,6 +1,8 @@
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { subscribeZoom } from "./pages/Map/zoomStore";
+import { loadSavedMode, subscribeMapMode } from "./pages/Map/modeStore";
+import type { MapMode } from "./pages/Map/MapModeToggle";
 import "./pages/Map/Map.css";
 
 export default function GlobalHUD() {
@@ -9,7 +11,12 @@ export default function GlobalHUD() {
   const isContact = location.pathname === "/contact-us";
 
   const [zoomK, setZoomK] = useState(1);
+  const [mapMode, setMapMode] = useState<MapMode>(loadSavedMode);
   const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    return subscribeMapMode(setMapMode);
+  }, []);
 
   useEffect(() => {
     return subscribeZoom(setZoomK);
@@ -84,14 +91,17 @@ export default function GlobalHUD() {
             </p>
 
             <p className="text-sm text-black/80 max-w-xs font-cascadia">
-              Click a state to zoom in, and click again to zoom out.
+              {mapMode === "usa"
+                ? "Click a state to zoom in, and click again to zoom out."
+                : "Click the US to see its clubs."}
             </p>
           </>
         )}
 
         {isMobile && (
           <p className="text-xs retro-pixel-text text-black/80 max-w-40 font-cascadia ml-auto">
-            Tap a pin for info, tap again to visit. Tap a state to zoom.
+            Tap a pin for info, tap again to visit.{" "}
+            {mapMode === "usa" ? "Tap a state to zoom." : "Tap the US to see its clubs."}
           </p>
         )}
       </div>

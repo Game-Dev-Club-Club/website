@@ -26,6 +26,11 @@ export function getRegionClasses(region: string) {
                 directory: "bg-red-400 hover:bg-red-500",
                 fill: "fill-red-400",
             };
+        case "Other": // non-USA
+            return {
+                directory: "bg-[#279e4f] hover:bg-[#1f7e3f]",
+                fill: "fill-[#279e4f]",
+            };
         default:
             return {
                 directory: "bg-gray-400 hover:bg-gray-500",
