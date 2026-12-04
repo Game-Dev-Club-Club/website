@@ -9,5 +9,6 @@ createRoot(document.getElementById("embed-root")!).render(
     <div className="fixed inset-0 overflow-hidden">
       <MapEmbed />
     </div>
+    <div className="fixed inset-0 z-100 border-2 border-solid border-[#EA5C5C] pointer-events-none" />
   </StrictMode>,
 );
