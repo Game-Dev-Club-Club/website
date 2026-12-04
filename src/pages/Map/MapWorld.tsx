@@ -13,7 +13,7 @@ const US_LABEL_COORDS: [number, number] = [-98.5, 39];
 const BASE_CLASS = "stroke-[var(--blackberry-faded)] stroke-[0.5] outline-none";
 
 interface Props {
-  onSelectUS: () => void;
+  onSelectUS?: () => void;
 }
 
 function MapWorld({ onSelectUS }: Props) {
@@ -34,9 +34,11 @@ function MapWorld({ onSelectUS }: Props) {
                 onClick={isUS ? onSelectUS : undefined}
                 tabIndex={-1}
                 className={`${BASE_CLASS} ${
-                  isUS
-                    ? "clickable cursor-pointer fill-gray-300 hover:fill-gray-400"
-                    : "fill-gray-200 pointer-events-none"
+                  !isUS
+                    ? "fill-gray-200 pointer-events-none"
+                    : onSelectUS
+                      ? "clickable cursor-pointer fill-gray-300 hover:fill-gray-400"
+                      : "fill-gray-300 pointer-events-none"
                 }`}
               />
             );

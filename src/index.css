@@ -103,9 +103,10 @@ body {
 }
 
 @media (pointer: fine) and (min-width: 769px) {
-  html,
-  body,
-  * {
+  /* map embed has no custom cursor */
+  html:not(.map-embed),
+  html:not(.map-embed) body,
+  html:not(.map-embed) * {
     cursor: none !important;
   }
 }
