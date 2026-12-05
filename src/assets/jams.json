@@ -2,7 +2,7 @@
   {
     "id": "gdcc-01",
     "number": 1,
-    "title": "Summer Jam",
+    "title": "Club Club Jam Jam",
     "theme": "Shell",
     "joined": 343,
     "goal": null,
@@ -28,11 +28,27 @@
   {
     "id": "gdcc-02",
     "number": 2,
-    "title": "Winter Jam",
+    "title": "Club Club Jam Jam 2",
     "theme": "TBA",
-    "joined": 0,
+    "joined": 30,
     "goal": null,
-    "startsAt": "2027-01-03T12:00:00-08:00",
-    "endsAt": "2027-01-07T00:00:00-08:00"
+    "startsAt": "2027-01-03T10:00:00-08:00",
+    "endsAt": "2027-01-10T10:00:00-08:00",
+    "itchUrl": "https://itch.io/jam/club-club-jam-jam-2",
+    "details": {
+      "AWARDS": {
+        "GDC Passes (10 free, ~$5500 in value)": "Distributed through an application-based raffle for jam participants. The form will be released after the jam begins.",
+        "Category Winners ($TBA each)": "The game with the highest average score for each judging category (Theme, Fun, Innovation, Art, Sound).",
+        "Best Overall ($TBA)": "The game with the highest average score from all categories weighted equally.",
+        "Judge Favorites ($TBA each)": "Each judge will also designate a submission as their favorite, as well as other superlatives as they see fit."
+      },
+      "JUDGING": {
+        "Theme": "How well the game interprets and incorporates the theme through gameplay, story, mechanics, visuals, or other creative approaches.",
+        "Fun": "How enjoyable the game is to play. This includes the core gameplay loop, pacing, and overall entertainment value.",
+        "Innovation": "A broad category that evaluates the game's creativity and originality, as well as the execution of those ideas.",
+        "Art": "Overall visual representation of the game. This includes models, sprites, animations, UI, lighting, effects, and artistic cohesion/direction.",
+        "Sound": "How well the audio enhances the game’s experience. This includes sound effects, music, and voice work."
+      }
+    }
   }
 ]
